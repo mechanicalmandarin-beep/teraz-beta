@@ -410,7 +410,7 @@ document.addEventListener('click',e=>{
   const a=b.dataset.act;if(!a)return;
   if(a==='cyes'){setConsent('yes');track('consent',{v:'yes'});render();toast('Dziękuję! Wysyłam tylko anonimowe działania.');return}
   if(a==='cno'){setConsent('no');tq=[];saveQ();render();return}
-  if(a==='cdel'){b.disabled=true;delMine().then(n=>{setConsent('no');render();toast(n?`Usunięto ${n} wpisów. Nic więcej nie wysyłam.`:'Nie było żadnych danych do usunięcia.')}).catch(()=>{b.disabled=false;toast('Nie udało się teraz. Spróbuj, gdy będziesz online.')});return}
+  if(a==='cdel'){b.disabled=true;delMine().then(n=>{setConsent('no');render();toast(n?`Usunięto ${n} ${n===1?'wpis':(n%10>=2&&n%10<=4&&(n%100<12||n%100>14))?'wpisy':'wpisów'}. Nic więcej nie wysyłam.`:'Nie było żadnych danych do usunięcia.')}).catch(()=>{b.disabled=false;toast('Nie udało się teraz. Spróbuj, gdy będziesz online.')});return}
   if(a==='remind'){openRem(b.dataset.id,b.dataset.s);return}
   const r=rh[b.dataset.id];
   if(a==='pack'){track('pack',{k:b.dataset.id});addPack(b.dataset.id);return}
